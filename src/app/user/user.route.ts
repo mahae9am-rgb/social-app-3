@@ -22,4 +22,7 @@ router.post('/:id/follow',authGuard,userController.follow)
 router.delete('/:id/follow',authGuard,userController.unfollow)
 router.get('/:id',authGuard,userController.getUserProfile)
 
-
+router.post('/create-friend-request',authGuard,userController.createFriendRequest)
+router.post('/accept-friend-request/:requestId',authGuard,userController.acceptRequest)
+router.post('/decline-friend-request/:requestId',authGuard,userController.declineRequest)
+router.post('/block-friend-Request',authGuard,userController.blockRequest)

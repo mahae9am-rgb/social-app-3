@@ -52,4 +52,17 @@ async ttl(key:string){try{
     return -1
  }
 }
+ async sAdd(key: string, value: string): Promise<number> {
+    return await this.client.sadd(key,value)
+ }
+async sRem(key: string, value: string): Promise<number> {
+     return await this.client.srem(key,value)
+}
+async sMembers(key: string): Promise<string[]> {
+   return await this.client.smembers(key)
+}
+async sIsMembers(key: string, value: string): Promise<number> {
+   return  await this.client.sismember(key,value)
+}
+
 }

@@ -43,9 +43,9 @@ export const schema = new Schema<IUser>({
     phoneNumber:{
         type:String
     },
-    fcmTokens:{
-        type:String
-    }
+   // fcmToken:{
+   //     type:String
+   // }
 
 })
 export const userModel = model<IUser>("User",schema)

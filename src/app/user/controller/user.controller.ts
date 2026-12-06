@@ -86,11 +86,47 @@ updatePrivacy=async (req:Request,res:Response)=>{
     const data= await this.UserService.updatePrivacy(req.user!.sub,req.body.isPrivate)
     res.status(200).json({message:'Privacy updated',data})
 }
+createFriendRequest=async(req:Request,res:Response)=>{
+    const {friendId}= req.body
+    const userId = req.user?.sub
+  await this.UserService.createFriendRequest(userId as string ,friendId)
+  res.status(200).json({message:"friend request sent "})
+}
 
+acceptRequest=async(req:Request,res:Response,next:NextFunction)=>{
+    try{
+        const {requestId}= req.params
+        const userId = req.user?.sub
+        await this.UserService.acceptRequest(userId as string , requestId as string)
+        res.status(200).json({message:"accept request successfully",success:true})
+    }catch(error){
+        next(error)
+    }
+}
+declineRequest =async(req:Request,res:Response,next:NextFunction)=>{
+try{
+        const {requestId}= req.params
+        const userId = req.user?.sub
+        await this.UserService.declineRequest(userId as string , requestId as string)
+        res.status(200).json({message:" request declined "})
+    }catch(error){
+        next(error)
+    }
+}
 
+blockRequest = async(req:Request,res:Response,next:NextFunction)=>{
+  try{
+      const {blockedUserId} = req.body
+    const userId = req.user?.sub
+   await this.UserService.blockRequest(userId as string , blockedUserId as string)
+    res.status(200).json({message:"blocked request"})
 
+  }catch(error){
+    next(error)
+  }
 }
 
 
 
 
+}
