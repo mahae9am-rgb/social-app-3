@@ -1,0 +1,296 @@
+{
+  "info": {
+    "_postman_id": "b8240134-0dcc-4cda-a804-45f9939b66f9",
+    "name": "social-app3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57079027",
+    "_collection_link": "https://go.postman.co/collection/57079027-b8240134-0dcc-4cda-a804-45f9939b66f9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "send request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_18rr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"friendId\": \"6b1163726b6221d5ff81023f\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/user/create-friend-request",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "create-friend-request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "send request to yourself",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0cki}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"friendId\": \"6b0b1df9da51c4e5a76d7194\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/user/create-friend-request",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "create-friend-request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decline request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ka1}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9000/api/user/decline-friend-request/6b1528edf882d473dc4e25d2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "decline-friend-request",
+            "6b1528edf882d473dc4e25d2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "send req from a to b",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_18rr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"friendId\": \"6b1163726b6221d5ff81023f\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/user/create-friend-request",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "create-friend-request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "accept failed",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0cki}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9000/api/user/accept-friend-request/6b1528edf882d473dc4e25d2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "accept-friend-request",
+            "6b1528edf882d473dc4e25d2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "block request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_18rs}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"blockedUserId\": \"6b1163726b6221d5ff81023f\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/user/block-friend-request",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "block-friend-request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decline failed",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "accept success",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_18rr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9000/api/user/accept-friend-request/6b1527c0f882d473dc4e25d0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "user",
+            "accept-friend-request",
+            "6b1527c0f882d473dc4e25d0"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0ka1",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_18rr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_18rs",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0cki",
+      "secret": true
+    }
+  ]
+}
